@@ -107,37 +107,59 @@ body{
    
 }
 
-
-
+/* --- GLOBAL MOBILE FIXES --- */
 @media (max-width: 768px) {
-  .navigation {
-    gap: 20px;
-    top: 15px;
-    right: 15px;
-  }
+    
+    /* 1. KEEP NAV AT TOP RIGHT */
+    .navigation {
+        position: fixed;
+        top: 10px;      /* Small gap from top */
+        right: 10px;    /* Small gap from right */
+        bottom: auto;   /* Ensures it stays at top */
+        left: auto;     /* Ensures it stays at right */
+        transform: none; 
+        gap: 8px;
+    }
 
-  .nav-btn {
-    padding: 8px 16px;
-    font-size: 0.85rem;
-  }
+    .nav-btn {
+        padding: 8px 15px; /* Smaller buttons for mobile */
+        font-size: 0.8rem;
+    }
+
+    .about-btn {
+        width: 50px;  /* Smaller circle for mobile */
+        height: 50px;
+    }
+
+    /* 2. SPREAD PARAGRAPHS FULL WIDTH */
+    .div2, .section2, .secdiv2, .secdiv2 p {
+        padding: 20px !important; /* Removes the 80px/40px padding */
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        max-width: 100%;
+        width: 100%;
+        text-align: left;
+    }
+
+    /* Fix the specific IDs that had 180px margins */
+    #h4, #mat, #con, #out {
+        margin-left: 20px !important;
+        font-size: 0.9rem;
+    }
+
+    /* Adjust the "Color Holding" title size so it doesn't hit buttons */
+    .sub {
+        font-size: 3.5rem; /* Smaller title */
+        padding: 0 10px;
+        bottom: 20px;
+    }
+
+    .header {
+        min-height: 50vh; /* Shorter header on mobile */
+    }
 }
-@media (max-width: 480px) {
-  .navigation {
-    top: auto;
-    right: auto;
-    bottom: 20px;
-    left: 50%;
 
-    transform: translateX(-50%);
-    flex-direction: row;
-    gap: 12px;
-  }
 
-  .nav-btn {
-    width: 120px;
-    text-align: center;
-  }
-}
 
 .sub {
   opacity: 0;
@@ -736,3 +758,26 @@ html, body {
     line-height: 1.6;
   }
 }
+
+/* 1. Subfooter container */
+.subfooter {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 40px 20px;
+    position: relative;
+    background-color: #fff9f8;
+    overflow: hidden; /* prevents blobs from breaking layout */
+}
+
+/* 2. Link container */
+#subnav {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+/* 3. Decorative blobs container */
